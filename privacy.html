@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Privacy Policy · EatUp</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -10,7 +12,7 @@
 <main>
   <a class="brand" href="./">EatUp</a>
   <h1>Privacy Policy</h1>
-  <p class="date">Effective October 25, 2026</p>
+  <p class="date">Effective November 14, 2026</p>
 
   <p>EatUp is made by Kyle Lokker ("we"). This policy explains what EatUp collects, why, and the choices you have. In short: we only collect what the app needs to work, we never sell your data, and there are no ads or trackers.</p>
 
@@ -20,7 +22,7 @@
     <li><strong>Your kitchen:</strong> the food in your fridge (names, amounts, expiration dates, where it's kept), your grocery list, your recipe ideas, and the expiration dates you correct (so the app learns how long food lasts for you). They are backed up and available on your other phones.</li>
     <li><strong>Receipt photos:</strong> when you scan a receipt, the photo is sent to our server to read the items on it. We don't keep the photo after it has been read.</li>
     <li><strong>Barcodes and products:</strong> when you scan a barcode or pick a product from the food list, the barcode number or product is sent to our server to look it up.</li>
-    <li><strong>Usage counts:</strong> how many receipts and barcodes you have scanned and when you last got new recipe ideas, to apply the limits of the free plan.</li>
+    <li><strong>Usage counts:</strong> when you scanned receipts and barcodes, got recipe ideas or steps, looked up products and got recipe pictures, to apply the limits of the free plan and daily fair-use limits that stop misuse.</li>
     <li><strong>Your plan:</strong> whether you have Premium and until when. We never see your payment details; Apple handles payment.</li>
   </ul>
   <p>Reminders are scheduled on your phone; we don't send or see them. If you use the microphone to say what you bought, your speech is turned into text by Apple's speech recognition, and we only receive the text. EatUp does not collect your location, contacts, or advertising identifiers.</p>
@@ -32,15 +34,17 @@
   <p>A few trusted services process data for us, only to provide the app:</p>
   <ul>
     <li><strong>Supabase</strong> stores your account, fridge and grocery list, and runs our server.</li>
-    <li><strong>Anthropic (Claude)</strong> reads receipt photos and writes recipe ideas. It receives the photo or the list of foods in your fridge, not your name or email.</li>
+    <li><strong>Anthropic (Claude)</strong>, an AI service, reads receipt photos, describes scanned products and writes recipe ideas and steps. It receives the photo, the product details or the list of foods in your fridge, not your name or email. Under its commercial terms, Anthropic doesn't use this data to train its AI models.</li>
     <li><strong>Unsplash</strong> and <strong>Replicate</strong> provide recipe pictures. They only receive the name of a dish.</li>
     <li><strong>Open Food Facts</strong> (a free, public product database) looks up scanned barcodes. It only receives the barcode number.</li>
     <li><strong>Apple</strong> and <strong>Google</strong> handle signing in if you choose them. Apple handles purchases and payment.</li>
     <li><strong>RevenueCat</strong> keeps track of your Premium subscription. It receives a random account code and your purchase details from Apple, not your name or email.</li>
+    <li><strong>Resend</strong> sends the sign-in emails. It receives your email address.</li>
+    <li><strong>Cloudflare</strong> delivers email you send to our support address to our inbox.</li>
   </ul>
 
   <h2>Keeping and deleting your data</h2>
-  <p>We keep your data while you have an account. You can delete your account at any time in the app (Settings → Delete account), which permanently removes your account and everything saved with it from our servers. Food saved on your phone stays there until you delete the app.</p>
+  <p>We keep your data while you have an account. You can delete your account at any time in the app (Settings → Delete account), which permanently removes your account and everything saved with it from our servers. Signing out or deleting your account also clears your food from that phone. Usage counts are kept with your account and removed with it. Apple and RevenueCat keep records of purchases as required for billing and tax; you can ask RevenueCat's records to be deleted by emailing us. Emails you send us are kept while we need them to help you.</p>
 
   <h2>Security</h2>
   <p>Data is sent over encrypted connections, and each account can only read its own data. No system is perfectly secure, but we work to protect your information.</p>
@@ -49,13 +53,13 @@
   <p>EatUp is not meant for children under 13, and we don't knowingly collect their information.</p>
 
   <h2>Your rights</h2>
-  <p>Depending on where you live, you may have the right to see, correct, or delete your data. You can delete it yourself in the app, or email us for anything else.</p>
+  <p>Depending on where you live (for example California or the European Union), you may have the right to know what data we have about you, to get a copy, to correct it, and to delete it. You can delete everything yourself in the app, or email us for anything else; we answer within 30 days and won't treat you differently for asking. We don't sell your personal information or share it for advertising.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, we'll update the date at the top and, for important changes, let you know in the app.</p>
 
   <h2>Contact</h2>
-  <p>Email <a href="mailto:eatup.app.help@gmail.com">eatup.app.help@gmail.com</a>.</p>
+  <p>Email <a href="mailto:hello@eatupfridge.com">hello@eatupfridge.com</a>.</p>
 </main>
 </body>
 </html>
