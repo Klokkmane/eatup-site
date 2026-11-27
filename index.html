@@ -2,19 +2,330 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>EatUp</title>
-<link rel="stylesheet" href="style.css">
+<title>EatUp: Fridge &amp; Expiry Tracker for iPhone</title>
+<meta name="description" content="Snap your grocery receipt and EatUp tracks what's in your fridge, warns you before food goes bad, and suggests recipes for what needs using up. Free on iPhone.">
+<link rel="canonical" href="https://eatupfridge.com/">
+<meta name="theme-color" content="#F7F7F5">
+<meta name="apple-itunes-app" content="app-id=6824118848">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EatUp">
+<meta property="og:url" content="https://eatupfridge.com/">
+<meta property="og:title" content="EatUp: use it before you lose it">
+<meta property="og:description" content="Snap your grocery receipt. EatUp tracks your food, warns you before it goes bad, and turns what's expiring into dinner.">
+<meta property="og:image" content="https://eatupfridge.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "EatUp: Fridge & Expiry Tracker",
+  "operatingSystem": "iOS",
+  "applicationCategory": "LifestyleApplication",
+  "url": "https://eatupfridge.com/",
+  "downloadUrl": "https://apps.apple.com/app/id6824118848",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-barcode" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 7v10"/><path d="M12 7v10"/><path d="M17 7v10"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M6 17h12"/><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.46.32-.85.73-1.04a4 4 0 0 0-2.13-7.6 5 5 0 0 0-9.19 0 4 4 0 0 0-2.13 7.59c.41.2.73.58.73 1.04V20a1 1 0 0 0 1 1z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="EatUp home">
+      <img src="img/logo.png" alt="" width="30" height="30">
+      <span>EatUp</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="top-cta" href="https://apps.apple.com/app/id6824118848">Get the app</a>
+  </div>
+</header>
+
 <main>
-  <a class="brand" href="./">EatUp</a>
-  <h1>Use it before you lose it.</h1>
-  <p>EatUp keeps track of the food in your kitchen from your grocery receipts, reminds you before it goes bad, and suggests recipes for what needs using up.</p>
-  <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
-  <footer>Questions? Email <a href="mailto:hello@eatupfridge.com">hello@eatupfridge.com</a>.</footer>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Free for iPhone</p>
+        <h1>Use it before<br>you lose it.</h1>
+        <p class="lead">Snap your grocery receipt. EatUp tracks what's in your fridge, warns you before food goes bad, and turns what's expiring into tonight's dinner.</p>
+        <div class="cta-row">
+          <a class="badge" href="https://apps.apple.com/app/id6824118848">
+            <img src="img/app-store-badge.svg" alt="Download on the App Store" width="180" height="60">
+          </a>
+          <p class="cta-note">Free to download.<br>No ads, ever.</p>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="blob" aria-hidden="true"></div>
+        <figure class="phone phone-hero">
+          <div class="screen">
+            <img src="img/home.jpg" alt="EatUp's Home screen: Use your salmon tonight, it expires tomorrow, with a salmon recipe and a Cook this button" width="660" height="1431">
+            <div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+          </div>
+        </figure>
+        <div class="float note" aria-hidden="true">
+          <img src="apple-touch-icon.png" alt="" width="36" height="36">
+          <div>
+            <p class="note-top"><b>EatUp</b><span>now</span></p>
+            <p>Your milk 🥛 expires tomorrow. Pancakes tonight?</p>
+          </div>
+        </div>
+        <div class="float chip" aria-hidden="true">
+          <svg class="ic"><use href="#i-check"/></svg>
+          <span><b>15 items</b> from one receipt</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="Highlights">
+    <div class="wrap strip-row">
+      <p><svg class="ic"><use href="#i-calendar"/></svg>Dates from USDA food safety data</p>
+      <p><svg class="ic"><use href="#i-shield"/></svg>No ads. Your data is never sold.</p>
+      <p><svg class="ic"><use href="#i-leaf"/></svg>One gentle reminder a day, at most</p>
+    </div>
+  </section>
+
+  <section class="stat">
+    <div class="wrap stat-inner">
+      <p class="stat-num">$2,913</p>
+      <p class="stat-text">That's what a family of four spends each year on food that ends up in the trash.</p>
+      <p class="source">Source: U.S. EPA, <cite>Estimating the Cost of Food Waste to American Consumers</cite> (2025)</p>
+    </div>
+  </section>
+
+  <section id="how" class="section">
+    <div class="wrap">
+      <p class="eyebrow center">How it works</p>
+      <h2 class="center">One photo after shopping.<br>EatUp does the rest.</h2>
+      <ol class="steps">
+        <li>
+          <figure class="phone">
+            <div class="screen">
+              <img src="img/scan.jpg" alt="Scan results: We found 15 items, each with an estimated expiration date" width="660" height="1431" loading="lazy">
+              <div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+            </div>
+          </figure>
+          <span class="step-num">1</span>
+          <h3>Snap your receipt</h3>
+          <p>EatUp reads every item, skips the paper towels, and dates each food from the day you bought it.</p>
+        </li>
+        <li>
+          <figure class="phone">
+            <div class="screen">
+              <img src="img/fridge.jpg" alt="My Fridge: food sorted by what expires first, with red and amber dots" width="660" height="1431" loading="lazy">
+              <div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+            </div>
+          </figure>
+          <span class="step-num">2</span>
+          <h3>See what expires first</h3>
+          <p>Fridge, freezer and pantry in one list, soonest first. Red means today or tomorrow.</p>
+        </li>
+        <li>
+          <figure class="phone">
+            <div class="screen">
+              <img src="img/recipes.jpg" alt="Recipes made from your fridge, labeled Uses your expiring salmon" width="660" height="1431" loading="lazy">
+              <div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+            </div>
+          </figure>
+          <span class="step-num">3</span>
+          <h3>Cook it in time</h3>
+          <p>Recipe ideas built around what's about to go bad. Tap "I cooked this" and your fridge updates itself.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="features" class="section soft">
+    <div class="wrap">
+      <p class="eyebrow center">Features</p>
+      <h2 class="center">Everything runs itself</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="ic-tile"><svg class="ic"><use href="#i-camera"/></svg></span>
+          <h3>Receipt scanning</h3>
+          <p>One photo adds a whole shopping trip, with an expiration date for every item.</p>
+        </article>
+        <article class="card">
+          <span class="ic-tile"><svg class="ic"><use href="#i-barcode"/></svg></span>
+          <h3>Barcode, search or voice</h3>
+          <p>Scan a barcode, search 378,000 products, or just say "eggs, milk, two avocados".</p>
+        </article>
+        <article class="card">
+          <span class="ic-tile"><svg class="ic"><use href="#i-calendar"/></svg></span>
+          <h3>Dates that learn</h3>
+          <p>Shelf life comes from USDA FoodKeeper data. Fix a date once and EatUp remembers.</p>
+        </article>
+        <article class="card">
+          <span class="ic-tile"><svg class="ic"><use href="#i-chef"/></svg></span>
+          <h3>Recipes from your fridge</h3>
+          <p>Ideas that use what you already have, expiring food first, with step-by-step instructions.</p>
+        </article>
+        <article class="card">
+          <span class="ic-tile"><svg class="ic"><use href="#i-bell"/></svg></span>
+          <h3>A heads-up, not spam</h3>
+          <p>At most one reminder a day, at the time you choose, before something goes bad.</p>
+        </article>
+        <article class="card">
+          <span class="ic-tile"><svg class="ic"><use href="#i-basket"/></svg></span>
+          <h3>A grocery list that ticks itself</h3>
+          <p>Add what a recipe is missing. Scan your next receipt and those items check off.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap spot">
+      <figure class="phone">
+        <div class="screen">
+          <img src="img/check.jpg" alt="The weekly fridge check: tap what's gone, then Remove 4 items" width="660" height="1431" loading="lazy">
+          <div class="status" aria-hidden="true"><span>9:41</span><i></i></div>
+        </div>
+      </figure>
+      <div class="spot-copy">
+        <p class="eyebrow">The weekly fridge check</p>
+        <h2>20 seconds on Sunday keeps it all true</h2>
+        <p>Once a week, EatUp shows your food as a grid. Tap what's gone, nudge what's half used, and you're done. No typing.</p>
+        <ul class="ticks">
+          <li><svg class="ic"><use href="#i-check"/></svg>Expired food clears itself after a day or two</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Half a carton? Track it in quarters</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Synced to your account, safe if you switch phones</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section soft">
+    <div class="wrap">
+      <p class="eyebrow center">Pricing</p>
+      <h2 class="center">Start free. Upgrade if you love it.</h2>
+      <div class="plans">
+        <article class="plan">
+          <h3>Free</h3>
+          <p class="price">$0</p>
+          <p class="price-note">Forever</p>
+          <ul class="ticks">
+            <li><svg class="ic"><use href="#i-check"/></svg>2 receipt scans a month</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>10 barcode scans a month</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Up to 20 foods in your fridge</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>New recipe ideas every week</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Reminders and the weekly check</li>
+          </ul>
+        </article>
+        <article class="plan plan-pro">
+          <p class="plan-tag">7 days free</p>
+          <h3>Premium</h3>
+          <p class="price">$24.99<span>/year</span></p>
+          <p class="price-note">Just $2.08 a month. Or $4.99 monthly.</p>
+          <ul class="ticks">
+            <li><svg class="ic"><use href="#i-check"/></svg>Unlimited receipt and barcode scans</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Unlimited foods</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Fresh recipe ideas whenever you want</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Step-by-step cooking instructions</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>A reminder before your trial ends</li>
+          </ul>
+        </article>
+      </div>
+      <p class="fine center">Prices in US dollars. Cancel anytime in your iPhone's Settings. Unlimited use is subject to fair-use limits.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow center">FAQ</p>
+      <h2 class="center">Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How does EatUp know when my food expires?</summary>
+          <p>It estimates each date from typical shelf life, mostly from the USDA's FoodKeeper food safety data, for the fridge, freezer or pantry. Dates count from the purchase date on your receipt. You can change any date, and EatUp learns from your changes.</p>
+        </details>
+        <details>
+          <summary>Do I have to type everything in?</summary>
+          <p>No. Scan a receipt to add a whole shopping trip at once. For single items, scan the barcode, search, or say a list out loud.</p>
+        </details>
+        <details>
+          <summary>Is EatUp free?</summary>
+          <p>Yes. The free plan covers a small kitchen. Premium removes the limits and adds cooking steps, with a 7-day free trial.</p>
+        </details>
+        <details>
+          <summary>Is my data private?</summary>
+          <p>EatUp has no ads and no trackers, and we never sell your data. Receipt photos are read, then deleted. The <a href="privacy.html">Privacy Policy</a> has the details.</p>
+        </details>
+        <details>
+          <summary>How do I cancel Premium?</summary>
+          <p>On your iPhone, open Settings, tap your name, then Subscriptions, then EatUp. Deleting the app doesn't cancel the subscription.</p>
+        </details>
+        <details>
+          <summary>Is there an Android version?</summary>
+          <p>Not yet. EatUp is for iPhone today, and Android is in the works.</p>
+        </details>
+        <details>
+          <summary>How do I delete my account?</summary>
+          <p>In the app, open Settings and tap Delete account. Your account and everything saved with it is removed from our servers.</p>
+        </details>
+      </div>
+      <p class="center contact">Still have a question? Email <a href="mailto:hello@eatupfridge.com">hello@eatupfridge.com</a>.</p>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap final-inner">
+      <img src="img/logo.png" alt="" width="64" height="64">
+      <h2>Less waste. Less effort.</h2>
+      <p>Your first receipt takes ten seconds.</p>
+      <a class="badge" href="https://apps.apple.com/app/id6824118848">
+        <img src="img/app-store-badge.svg" alt="Download on the App Store" width="180" height="60">
+      </a>
+    </div>
+  </section>
+
 </main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="brand" href="./">
+      <img src="img/logo.png" alt="" width="24" height="24">
+      <span>EatUp</span>
+    </a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:hello@eatupfridge.com">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="legal">© 2026 EatUp. Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </div>
+</footer>
+
 </body>
 </html>
